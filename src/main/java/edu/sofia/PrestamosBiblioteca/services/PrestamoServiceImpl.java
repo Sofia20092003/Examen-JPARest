@@ -122,4 +122,18 @@ public class PrestamoServiceImpl implements IPrestamoService{
       prestamosRepo.deleteById(id);
     }
 
+    @Override
+    @Transactional(readOnly = true)
+    public List<PrestamoResponseDTO> buscarPorUsuario(Long id) {
+      List<Prestamo> pList = prestamosRepo.findByUsuarioId(id);
+
+      List<PrestamoResponseDTO> pDto = new ArrayList<>();
+
+      for (Prestamo p : pList) {
+        pDto.add(new PrestamoResponseDTO(p.getId(), p.getUsuario().getNombre(), p.getLibro().getTitulo(), p.getFecha(), p.getDias()));
+      }
+
+      return pDto;
+    }
+
 }

@@ -12,4 +12,5 @@ public interface IPrestamoService {
     public PrestamoResponseDTO crearPrestamo(PrestamoRequestDTO dto);
     public PrestamoResponseDTO actualizarPrestamo(Long id, PrestamoRequestDTO dto);
     public void borrarPrestamo(Long id);
+    public List<PrestamoResponseDTO> buscarPorUsuario(Long id);
 }

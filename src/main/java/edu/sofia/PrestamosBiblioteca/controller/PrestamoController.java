@@ -21,6 +21,7 @@ import org.springframework.web.bind.annotation.PutMapping;
 
 
 
+
 @RestController
 @RequestMapping("/api/prestamos")
 public class PrestamoController {
@@ -68,6 +69,10 @@ public class PrestamoController {
         return ResponseEntity.noContent().build();
     }
     
+   @GetMapping("/usuario/{id}")
+   public ResponseEntity<List<PrestamoResponseDTO>> buscarPorUsuario(@PathVariable("id") Long id) {
+       return ResponseEntity.ok(prestamoService.buscarPorUsuario(id));
+   }
    
     
 
