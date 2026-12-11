@@ -11,9 +11,9 @@ import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.PutMapping;
@@ -51,17 +51,24 @@ public class PrestamoController {
         }
     }
     
-    @PutMapping("{id}")
+    @PutMapping("/{id}")
     public ResponseEntity<PrestamoResponseDTO> actualizarPrestamo(@PathVariable Long id, @RequestBody PrestamoRequestDTO dto) {
        
         try {
             return ResponseEntity.ok(prestamoService.actualizarPrestamo(id, dto));
-        } catch (Exception e) {
-            // TODO: handle exception
+        } catch (IllegalArgumentException e) {
+            return ResponseEntity.notFound().build();
         }
         
     }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> borrarPrestamo(@PathVariable Long id){
+        prestamoService.borrarPrestamo(id);
+        return ResponseEntity.noContent().build();
+    }
     
+   
     
 
 }

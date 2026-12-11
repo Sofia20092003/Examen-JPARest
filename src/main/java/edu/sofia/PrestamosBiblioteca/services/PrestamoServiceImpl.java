@@ -116,4 +116,10 @@ public class PrestamoServiceImpl implements IPrestamoService{
 
     }
 
+    @Override
+    @Transactional(readOnly = true)
+    public void borrarPrestamo(Long id) {
+      prestamosRepo.deleteById(id);
+    }
+
 }
