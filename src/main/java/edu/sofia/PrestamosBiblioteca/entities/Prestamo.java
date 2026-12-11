@@ -20,22 +20,34 @@ public class Prestamo {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "usuario_id")
+    private Usuario usuario;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "libro_id")
+    private Libro libro;
+
     @Column
     private LocalDate fecha;
 
     @Column
     private Integer dias;
 
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "usuario_id")
-    private Usuario usuario;
-
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "libros_id")
-    private Libro libro;
 
     public Prestamo() {
     }
+
+    
+
+    public Prestamo(Usuario usuario, Libro libro, LocalDate fecha, Integer dias) {
+        this.usuario = usuario;
+        this.libro = libro;
+        this.fecha = fecha;
+        this.dias = dias;
+    }
+
+
 
     public Long getId() {
         return id;

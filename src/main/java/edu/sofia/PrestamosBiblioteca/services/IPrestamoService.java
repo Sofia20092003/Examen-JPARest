@@ -2,9 +2,12 @@ package edu.sofia.PrestamosBiblioteca.services;
 
 import java.util.List;
 
+import edu.sofia.PrestamosBiblioteca.dtos.PrestamoRequestDTO;
 import edu.sofia.PrestamosBiblioteca.dtos.PrestamoResponseDTO;
 
 public interface IPrestamoService {
 
     public List<PrestamoResponseDTO> listarPrestamos();
+    public PrestamoResponseDTO buscarPorId(Long id);
+    public PrestamoResponseDTO crearPrestamo(PrestamoRequestDTO dto);
 }
