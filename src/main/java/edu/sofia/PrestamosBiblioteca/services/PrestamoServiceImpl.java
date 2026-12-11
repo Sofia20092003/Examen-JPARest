@@ -10,14 +10,24 @@ import org.springframework.transaction.annotation.Transactional;
 
 import edu.sofia.PrestamosBiblioteca.dtos.PrestamoRequestDTO;
 import edu.sofia.PrestamosBiblioteca.dtos.PrestamoResponseDTO;
+import edu.sofia.PrestamosBiblioteca.entities.Libro;
 import edu.sofia.PrestamosBiblioteca.entities.Prestamo;
+import edu.sofia.PrestamosBiblioteca.entities.Usuario;
+import edu.sofia.PrestamosBiblioteca.repository.ILibroRepository;
 import edu.sofia.PrestamosBiblioteca.repository.IPrestamoRepository;
+import edu.sofia.PrestamosBiblioteca.repository.IUsuarioRepository;
 
 @Service
 public class PrestamoServiceImpl implements IPrestamoService{
 
     @Autowired
     private IPrestamoRepository prestamosRepo;
+
+    @Autowired
+    private ILibroRepository libroRepo;
+
+    @Autowired
+    private IUsuarioRepository usuarioRepo;
 
     @Override
     @Transactional(readOnly = true)
@@ -51,8 +61,23 @@ public class PrestamoServiceImpl implements IPrestamoService{
 
     @Override
     public PrestamoResponseDTO crearPrestamo(PrestamoRequestDTO dto) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'crearPrestamo'");
+
+        Optional<Libro> optLibro = libroRepo.findById(dto.libroId());
+        if (!optLibro.isPresent()) {
+            throw new IllegalArgumentException("No existe ese id de ese libro");
+        }
+
+        Libro l = optLibro.get();
+
+        Optional<Usuario>  optUsuario = usuarioRepo.findById(dto.usuarioId());
+        if (!optUsuario.isPresent()) {
+            throw new IllegalArgumentException("No existe ese id de ese usuario");
+        }
+        
+        Usuario u = optUsuario.get();
+        Prestamo p = new Prestamo(u, l, dto.fecha(), dto.dias());
+
+        return new PrestamoResponseDTO(p.getId(),p.getUsuario().getNombre(),p.getLibro().getTitulo(), p.getFecha(), p.getDias());
     }
 
 }
