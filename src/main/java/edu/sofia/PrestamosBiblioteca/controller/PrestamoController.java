@@ -52,10 +52,14 @@ public class PrestamoController {
     }
     
     @PutMapping("{id}")
-    public ResponseEntity<PrestamoResponseDTO> actualizarPrestamo(@PathVariable String id, @RequestBody PrestamoRequestDTO dto) {
+    public ResponseEntity<PrestamoResponseDTO> actualizarPrestamo(@PathVariable Long id, @RequestBody PrestamoRequestDTO dto) {
        
+        try {
+            return ResponseEntity.ok(prestamoService.actualizarPrestamo(id, dto));
+        } catch (Exception e) {
+            // TODO: handle exception
+        }
         
-        return null;
     }
     
     

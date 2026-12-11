@@ -10,4 +10,5 @@ public interface IPrestamoService {
     public List<PrestamoResponseDTO> listarPrestamos();
     public PrestamoResponseDTO buscarPorId(Long id);
     public PrestamoResponseDTO crearPrestamo(PrestamoRequestDTO dto);
+    public PrestamoResponseDTO actualizarPrestamo(Long id, PrestamoRequestDTO dto);
 }

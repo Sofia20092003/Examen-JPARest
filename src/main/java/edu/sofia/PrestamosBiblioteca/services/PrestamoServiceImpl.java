@@ -60,6 +60,7 @@ public class PrestamoServiceImpl implements IPrestamoService{
     }
 
     @Override
+    @Transactional
     public PrestamoResponseDTO crearPrestamo(PrestamoRequestDTO dto) {
 
         Optional<Libro> optLibro = libroRepo.findById(dto.libroId());
@@ -78,6 +79,41 @@ public class PrestamoServiceImpl implements IPrestamoService{
         Prestamo p = new Prestamo(u, l, dto.fecha(), dto.dias());
 
         return new PrestamoResponseDTO(p.getId(),p.getUsuario().getNombre(),p.getLibro().getTitulo(), p.getFecha(), p.getDias());
+    }
+
+    @Override
+    @Transactional
+    public PrestamoResponseDTO actualizarPrestamo(Long id, PrestamoRequestDTO dto) {
+        Optional<Libro> optLibro = libroRepo.findById(dto.libroId());
+        if (!optLibro.isPresent()) {
+            throw new IllegalArgumentException("No existe ese id de ese libro");
+        }
+
+        Libro l = optLibro.get();
+
+        Optional<Usuario>  optUsuario = usuarioRepo.findById(dto.usuarioId());
+        if (!optUsuario.isPresent()) {
+            throw new IllegalArgumentException("No existe ese id de ese usuario");
+        }
+        
+        Usuario u = optUsuario.get();
+
+        Optional<Prestamo> optPrestamo = prestamosRepo.findById(id);
+        if (!optPrestamo.isPresent()) {
+            throw new IllegalArgumentException("No existe ese id");
+        }
+
+        Prestamo p = optPrestamo.get();
+
+        p.setLibro(l);
+        p.setUsuario(u);
+        p.setFecha(dto.fecha());
+        p.setDias(dto.dias());
+
+        prestamosRepo.save(p);
+
+        return new PrestamoResponseDTO(p.getId(),p.getUsuario().getNombre(),p.getLibro().getTitulo(), p.getFecha(), p.getDias());
+
     }
 
 }
